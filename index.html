@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa Baru - Elegant Navy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f4f6f9',
+                            100: '#e8ecf3',
+                            200: '#cbd6e6',
+                            300: '#9fb5d1',
+                            400: '#6b8cb6',
+                            500: '#466a9a',
+                            600: '#35537d',
+                            700: '#2c4365',
+                            800: '#1e2e46',
+                            900: '#0f172a',
+                            950: '#0b1322',
+                        },
+                        accent: {
+                            gold: '#D4AF37',
+                            lightgold: '#F3E5AB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e2e46;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #35537d;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#0b1322] via-[#0f172a] to-[#1e2d4a] text-gray-100 min-h-screen flex flex-col justify-between font-sans selection:bg-accent-gold selection:text-navy-950">
+
+    <!-- Notifikasi Salin Tautan (Toast) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-navy-800 border border-accent-gold/40 text-accent-lightgold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 opacity-0 transform translate-y-[-20px] transition-all duration-300 pointer-events-none">
+        <i data-lucide="check-circle" class="w-5 h-5 text-accent-gold"></i>
+        <span class="text-sm font-medium">Tautan profil berhasil disalin!</span>
+    </div>
+
+    <!-- Container Utama -->
+    <main class="max-w-2xl w-full mx-auto px-6 py-12 flex-grow flex flex-col justify-center">
+
+        <!-- Bagian Profil Mahasiswa -->
+        <div class="text-center mb-10 fade-in-up">
+            <!-- Badge Mahasiswa Baru -->
+            <span class="inline-block bg-accent-gold/10 text-accent-gold border border-accent-gold/30 rounded-full px-4 py-1 text-[10px] font-bold tracking-widest uppercase mb-6">
+                Freshman / Mahasiswa Baru 2026
+            </span>
+
+            <!-- Frame Foto dengan Glow Navy & Emas -->
+            <div class="relative w-32 h-32 mx-auto mb-6 group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-accent-gold to-navy-400 rounded-full blur-md opacity-75 group-hover:scale-105 transition-transform duration-500"></div>
+                <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-accent-gold/60 p-1 bg-navy-950">
+                    <!-- Foto Profil Mahasiswa -->
+                    <img id="avatar" src="https://i.postimg.cc/MMkmL1N0/glifooootonavyyy.jpg" 
+                         onerror="this.onerror=null; this.src='https://i.postimg.cc/MMkmL1N0/glifooootonavyyy.JPG'; this.addEventListener('error', () => { this.src='glifooootonavyyy.jpg'; this.addEventListener('error', () => { this.src='https://api.dicebear.com/7.x/initials/svg?seed=Gli%20Azzuri%20Wantu&backgroundColor=0f172a&textColor=ffffff' }) })"
+                         alt="Foto Profil Gli Azzuri Wantu" class="w-full h-full object-cover object-[center_25%] rounded-full">
+                </div>
+            </div>
+
+            <!-- Nama & Jurusan -->
+            <h1 class="text-3xl font-serif font-semibold tracking-wide text-white mb-2 flex items-center justify-center gap-2">
+                Gli Azzuri Wantu
+                <i data-lucide="badge-check" class="w-6 h-6 text-accent-gold fill-accent-gold/10" title="Profil Terverifikasi"></i>
+            </h1>
+            <p class="text-accent-gold font-medium tracking-widest text-xs uppercase mb-4">S1 - Psikologi</p>
+            
+            <!-- Deskripsi / Bio Mahasiswa Baru -->
+            <p class="text-gray-300 text-sm leading-relaxed max-w-md mx-auto px-4 font-light">
+                Halo! Saya mahasiswa baru program studi Psikologi di Universitas Negeri Gorontalo. Tertarik dalam memahami perilaku manusia, kesehatan mental, serta antusias untuk aktif berkolaborasi dalam kegiatan akademik dan organisasi kampus.
+            </p>
+        </div>
+
+        <!-- Statistik Akademik / Quick Info Kampus -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto w-full mb-10 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="bg-white/[0.03] backdrop-blur-sm border border-white/[0.05] p-3 rounded-2xl text-center">
+                <span class="block text-sm font-serif font-bold text-white">Angkatan</span>
+                <span class="text-[10px] text-accent-gold font-semibold uppercase tracking-wider">2026</span>
+            </div>
+            <div class="bg-white/[0.03] backdrop-blur-sm border border-white/[0.05] p-3 rounded-2xl text-center">
+                <span class="block text-sm font-serif font-bold text-white">Universitas</span>
+                <span class="text-[10px] text-gray-400 uppercase tracking-wider">UNG</span>
+            </div>
+            <div class="bg-white/[0.03] backdrop-blur-sm border border-white/[0.05] p-3 rounded-2xl text-center">
+                <span class="block text-sm font-serif font-bold text-white">Asal</span>
+                <span class="text-[10px] text-gray-400 uppercase tracking-wider">Gorontalo</span>
+            </div>
+        </div>
+
+        <!-- Daftar Tautan Sosial, Kegiatan, & Akademis -->
+        <div class="space-y-4 mb-10 fade-in-up" style="animation-delay: 0.2s;">
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest text-center mb-2">Mari Berjejaring</p>
+
+            <!-- Tautan 1: Canva Portfolio -->
+            <a href="https://canva.link/05fxzdzek7djfrh" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-navy-800/80 to-navy-900/80 border border-white/10 hover:border-accent-gold/50 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-accent-gold/10 text-accent-gold rounded-xl group-hover:bg-accent-gold group-hover:text-navy-950 transition-all duration-300">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-sm font-semibold text-white">CV / Portfolio Akademik</span>
+                        <span class="block text-xs text-gray-400">Riwayat organisasi, prestasi, dan keahlian</span>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-accent-gold transition-colors duration-300"></i>
+            </a>
+
+            <!-- Tautan 2: LinkedIn -->
+            <a href="https://www.linkedin.com/in/gliazzuriwantu" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-navy-800/80 to-navy-900/80 border border-white/10 hover:border-accent-gold/50 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-accent-gold/10 text-accent-gold rounded-xl group-hover:bg-accent-gold group-hover:text-navy-950 transition-all duration-300 relative">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-gold opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-gold"></span>
+                        </span>
+                    </div>
+                    <div class="text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="block text-sm font-semibold text-white">LinkedIn Profesional</span>
+                            <i data-lucide="badge-check" class="w-4 h-4 text-blue-400 fill-blue-500/10" title="Akun Resmi Terverifikasi"></i>
+                        </div>
+                        <span class="block text-xs text-gray-400">Hubungan akademis & profesional</span>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-accent-gold transition-colors duration-300"></i>
+            </a>
+
+            <!-- Tautan 3: Instagram -->
+            <a href="https://www.instagram.com/sapa.ini____?igsh=MW5lcTV2eXBwcTkyMA==" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-navy-800/80 to-navy-900/80 border border-white/10 hover:border-accent-gold/50 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-accent-gold/10 text-accent-gold rounded-xl group-hover:bg-accent-gold group-hover:text-navy-950 transition-all duration-300 relative">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-gold opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-gold"></span>
+                        </span>
+                    </div>
+                    <div class="text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="block text-sm font-semibold text-white">Instagram Pribadi</span>
+                            <i data-lucide="badge-check" class="w-4 h-4 text-blue-400 fill-blue-500/10" title="Akun Resmi Terverifikasi"></i>
+                        </div>
+                        <span class="block text-xs text-gray-400">Eksplorasi kehidupan kampus sehari-hari</span>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-accent-gold transition-colors duration-300"></i>
+            </a>
+
+            <!-- Tautan 4: WhatsApp -->
+            <a href="https://wa.me/6285119582119" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-navy-800/80 to-navy-900/80 border border-white/10 hover:border-accent-gold/50 transition-all duration-300 hover:-translate-y-0.5 shadow-lg">
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-accent-gold/10 text-accent-gold rounded-xl group-hover:bg-accent-gold group-hover:text-navy-950 transition-all duration-300">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-sm font-semibold text-white">WhatsApp Kontak</span>
+                        <span class="block text-xs text-gray-400">Diskusikan tugas kelompok atau kerja sama</span>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 group-hover:text-accent-gold transition-colors duration-300"></i>
+            </a>
+        </div>
+
+        <!-- Aksi Utama -->
+        <div class="flex justify-center gap-4 mb-12 fade-in-up" style="animation-delay: 0.3s;">
+            <button onclick="salinTautan()" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-accent-gold/30 text-xs font-medium tracking-wide text-gray-300 hover:text-white transition-all duration-300">
+                <i data-lucide="copy" class="w-4 h-4 text-accent-gold"></i>
+                Bagikan Profil
+            </button>
+            <button onclick="tampilkanKontakModal()" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-gold text-navy-950 hover:bg-accent-lightgold text-xs font-bold tracking-wide transition-all duration-300 shadow-md">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Kirim Email
+            </button>
+        </div>
+
+        <!-- Formulir Kontak / Modal Interaktif -->
+        <div id="contactModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 p-4">
+            <div class="bg-navy-900 border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl relative transform scale-95 transition-all duration-300" id="modalBox">
+                <button onclick="tutupKontakModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                
+                <h3 class="text-xl font-serif font-semibold text-white mb-2">Kirim Email Langsung</h3>
+                <p class="text-xs text-gray-400 mb-6">Silakan isi pesan di bawah ini jika ingin mengajak berkolaborasi akademik, organisasi, atau proyek mahasiswa.</p>
+                
+                <form id="contactForm" onsubmit="kirimPesan(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Nama Anda</label>
+                        <input type="text" required class="w-full bg-navy-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accent-gold transition-all duration-200">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Pesan</label>
+                        <textarea rows="4" required class="w-full bg-navy-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accent-gold transition-all duration-200 resize-none" placeholder="Tuliskan tujuan kerja sama, kepanitiaan, atau pertanyaan akademik Anda..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-accent-gold text-navy-950 font-bold rounded-xl text-sm tracking-wider hover:bg-accent-lightgold transition-all duration-300">
+                        Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 border-t border-white/[0.03] fade-in-up" style="animation-delay: 0.4s;">
+        <p class="text-[11px] text-gray-500 tracking-wider">
+            &copy; 2026. Dibuat dengan antusiasme mahasiswa baru &bull; Elegant Navy Profile.
+        </p>
+    </footer>
+
+    <!-- Logika Interaktivitas (Javascript) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+        });
+
+        function salinTautan() {
+            const dummyInput = document.createElement("input");
+            dummyInput.value = window.location.href;
+            document.body.appendChild(dummyInput);
+            dummyInput.select();
+            
+            try {
+                const sukses = document.execCommand("copy");
+                if (sukses) {
+                    tampilkanToast();
+                }
+            } catch (err) {
+                console.error("Gagal menyalin tautan: ", err);
+            }
+            
+            document.body.removeChild(dummyInput);
+        }
+
+        function tampilkanToast() {
+            const toast = document.getElementById("toast");
+            toast.classList.remove("opacity-0", "translate-y-[-20px]", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-[-20px]", "pointer-events-none");
+            }, 3000);
+        }
+
+        function tampilkanKontakModal() {
+            const modal = document.getElementById("contactModal");
+            const box = document.getElementById("modalBox");
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            box.classList.remove("scale-95");
+            box.classList.add("scale-100");
+        }
+
+        function tutupKontakModal() {
+            const modal = document.getElementById("contactModal");
+            const box = document.getElementById("modalBox");
+            modal.classList.add("opacity-0", "pointer-events-none");
+            box.classList.remove("scale-100");
+            box.classList.add("scale-95");
+            document.getElementById("contactForm").reset();
+        }
+
+        function kirimPesan(event) {
+            event.preventDefault();
+            const form = event.target;
+            const nama = form.querySelector('input').value;
+            const pesan = form.querySelector('textarea').value;
+            
+            const subjek = encodeURIComponent(`Kolaborasi Akademik - dari ${nama}`);
+            const isiPesan = encodeURIComponent(pesan);
+            
+            window.location.href = `mailto:emailandasebenarnya@gmail.com?subject=${subjek}&body=${isiPesan}`;
+            
+            tutupKontakModal();
+        }
+    </script>
+</body>
+</html>
